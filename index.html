@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>kaninu1987 — Web Games Portal</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --bg-card: rgba(19, 26, 38, 0.88);
+      --border: rgba(148, 163, 184, 0.18);
+      --border-hi: rgba(251, 191, 36, 0.55);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --gold: #fbbf24;
+      --cyan: #38bdf8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100dvh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.14), transparent 38%),
+        radial-gradient(circle at 85% 15%, rgba(251, 191, 36, 0.12), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      padding: max(20px, env(safe-area-inset-top)) 16px max(36px, env(safe-area-inset-bottom));
+      line-height: 1.55;
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      font-size: clamp(22px, 4.5vw, 32px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+
+    .sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .header-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.65);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .pill-link:hover {
+      border-color: var(--cyan);
+      background: rgba(30, 41, 59, 0.95);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .search-box {
+      flex: 1 1 220px;
+      max-width: 340px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--text);
+      font-size: 13.5px;
+      outline: none;
+    }
+    .search-box:focus {
+      border-color: var(--gold);
+    }
+
+    .status-note {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-hi);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .card-banner {
+      height: 86px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      background: var(--banner-bg, linear-gradient(135deg, #1e293b, #0f172a));
+    }
+
+    .card-icon {
+      font-size: 34px;
+      line-height: 1;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+    }
+
+    .card-date {
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.88);
+      background: rgba(0, 0, 0, 0.36);
+      padding: 3px 8px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    .card-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 14px 16px 16px;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.3;
+    }
+
+    .card-desc {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      flex: 1;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(51, 65, 85, 0.65);
+      color: #e2e8f0;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .btn-play {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #111827;
+      font-size: 13.5px;
+      font-weight: 900;
+      text-decoration: none;
+      transition: filter 0.15s;
+    }
+    .btn-play:hover { filter: brightness(1.1); }
+
+    .btn-repo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.7);
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .btn-repo:hover {
+      border-color: var(--cyan);
+      color: #fff;
+    }
+
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="brand-kicker">kaninu1987.github.io</div>
+        <h1>🎮 Web Games Portal</h1>
+        <p class="sub">ブラウザですぐ遊べる自作ゲーム一覧（新しく公開したゲームも自動で反映されます）</p>
+      </div>
+      <div class="header-links">
+        <a class="pill-link" href="https://github.com/kaninu1987?tab=repositories" target="_blank" rel="noopener">GitHub リポジトリ一覧 ↗</a>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <input id="search" class="search-box" type="search" placeholder="タイトル・キーワードで絞り込み..." aria-label="ゲーム検索">
+      <div id="status-note" class="status-note">5タイトルを表示中</div>
+    </div>
+
+    <main id="game-grid" class="grid"></main>
+
+    <footer>
+      Hosted on GitHub Pages &middot; kaninu1987
+    </footer>
+  </div>
+
+  <script>
+    const USERNAME = 'kaninu1987';
+    const EXCLUDED_REPOS = new Set([
+      'kaninu1987.github.io',
+      'putan-notice',
+    ]);
+
+    // Curated metadata for known playable games (instant load even if GitHub API is rate-limited)
+    const CURATED = {
+      'k-tora-travel-play': {
+        title: 'K-tora travel',
+        icon: '🛻',
+        desc: '660cc 5MT 終末軽トラ・ロードトリップ。本格HパターンMT教習・廃墟探索・荷台パズル・WebXR対応。',
+        tags: ['3D', '5MT / 運転', 'WebXR', 'スマホ対応'],
+        banner: 'linear-gradient(135deg, #92400e 0%, #451a03 100%)',
+        pushed_at: '2026-12-29T16:22:23Z',
+      },
+      'inmu-lion-expedition-play': {
+        title: 'インムライオン調査隊',
+        icon: '🦁',
+        desc: 'インムライオン調査隊 — プレイアブルWebビルド。',
+        tags: ['Webゲーム'],
+        banner: 'linear-gradient(135deg, #a16207 0%, #422006 100%)',
+        pushed_at: '2026-12-30T12:22:23Z',
+      },
+      'fallout-fx2-akita-play': {
+        title: 'FALLOUT FX2：荒廃の秋田',
+        icon: '☢️',
+        desc: 'FALLOUT FX2：荒廃の秋田 (v0.10.5) — プレイアブルWebビルド。',
+        tags: ['ポストアポカリプス', 'Webゲーム'],
+        banner: 'linear-gradient(135deg, #365314 0%, #14532d 100%)',
+        pushed_at: '2026-12-29T14:42:19Z',
+      },
+      'dash-island-webxr': {
+        title: 'DASH ISLAND WebXR',
+        icon: '🏝️',
+        desc: 'DASH ISLAND WebXR ビルド。',
+        tags: ['WebXR', 'VR'],
+        banner: 'linear-gradient(135deg, #0369a1 0%, #1e3a8a 100%)',
+        pushed_at: '2026-12-28T15:33:15Z',
+      },
+      'aw8-web': {
+        title: 'Walking Tank AW-8 WebXR',
+        icon: '🤖',
+        desc: 'Walking Tank AW-8 WebXR テストホスト。',
+        tags: ['WebXR', 'VR', 'メカ'],
+        banner: 'linear-gradient(135deg, #334155 0%, #0f172a 100%)',
+        pushed_at: '2026-12-28T15:25:42Z',
+      },
+    };
+
+    const gridEl = document.getElementById('game-grid');
+    const searchEl = document.getElementById('search');
+    const statusEl = document.getElementById('status-note');
+
+    let games = Object.entries(CURATED).map(([name, meta]) => ({
+      name,
+      ...meta,
+      playUrl: `https://${USERNAME}.github.io/${name}/`,
+      repoUrl: `https://github.com/${USERNAME}/${name}`,
+    }));
+
+    function formatDate(iso) {
+      if (!iso) return '';
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return '';
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}/${m}/${day} 更新`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function render(noteSuffix = '') {
+      const q = (searchEl.value || '').trim().toLowerCase();
+      const sorted = [...games].sort((a, b) => (b.pushed_at || '').localeCompare(a.pushed_at || ''));
+      const filtered = q
+        ? sorted.filter((g) =>
+            `${g.title} ${g.name} ${g.desc} ${(g.tags || []).join(' ')}`.toLowerCase().includes(q)
+          )
+        : sorted;
+
+      statusEl.textContent = `${filtered.length}タイトルを表示中${noteSuffix}`;
+
+      if (!filtered.length) {
+        gridEl.innerHTML = '<div class="empty">該当するゲームが見つかりませんでした。</div>';
+        return;
+      }
+
+      gridEl.innerHTML = filtered.map((g) => {
+        const tagsHtml = (g.tags || []).map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join('');
+        const dateStr = formatDate(g.pushed_at);
+        return `
+          <article class="card">
+            <div class="card-banner" style="--banner-bg:${g.banner || 'linear-gradient(135deg,#1e293b,#0f172a)'}">
+              <div class="card-icon">${escapeHtml(g.icon || '🎮')}</div>
+              ${dateStr ? `<div class="card-date">${escapeHtml(dateStr)}</div>` : ''}
+            </div>
+            <div class="card-body">
+              <h2 class="card-title">${escapeHtml(g.title)}</h2>
+              <p class="card-desc">${escapeHtml(g.desc || 'GitHub Pages 公開ビルド')}</p>
+              ${tagsHtml ? `<div class="tags">${tagsHtml}</div>` : ''}
+              <div class="card-actions">
+                <a class="btn-play" href="${escapeHtml(g.playUrl)}">▶ プレイ</a>
+                <a class="btn-repo" href="${escapeHtml(g.repoUrl)}" target="_blank" rel="noopener">GitHub</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    searchEl.addEventListener('input', () => render());
+    render();
+
+    // Auto-discover any newly published public GitHub Pages repos
+    fetch(`https://api.github.com/users/${USERNAME}/repos?type=public&sort=updated&per_page=100`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((repos) => {
+        if (!Array.isArray(repos)) return;
+        const map = new Map(games.map((g) => [g.name, g]));
+        for (const r of repos) {
+          if (!r.has_pages || EXCLUDED_REPOS.has(r.name)) continue;
+          const existing = map.get(r.name);
+          if (existing) {
+            existing.pushed_at = r.pushed_at || existing.pushed_at;
+          } else {
+            const isXr = /xr|vr/i.test(`${r.name} ${r.description || ''}`);
+            map.set(r.name, {
+              name: r.name,
+              title: r.name.replace(/-play$/i, '').replace(/[-_]+/g, ' '),
+              icon: isXr ? '🥽' : '🎮',
+              desc: r.description || 'GitHub Pages で公開中のゲーム',
+              tags: isXr ? ['WebXR', 'NEW'] : ['Webゲーム', 'NEW'],
+              banner: 'linear-gradient(135deg, #4338ca 0%, #1e1b4b 100%)',
+              pushed_at: r.pushed_at,
+              playUrl: `https://${USERNAME}.github.io/${r.name}/`,
+              repoUrl: r.html_url,
+            });
+          }
+        }
+        games = Array.from(map.values());
+        render('（最新同期済）');
+      })
+      .catch(() => {
+        // Offline or rate-limited: curated list is already rendered
+      });
+  </script>
+</body>
+</html>
