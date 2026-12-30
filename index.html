@@ -260,6 +260,129 @@
       color: var(--muted);
       font-size: 14px;
     }
+
+    /* Steam Deck Cheatsheet Section */
+    .guide-section {
+      margin-top: 38px;
+      padding-top: 26px;
+      border-top: 1px solid var(--border);
+    }
+    .guide-section-title {
+      font-size: 20px;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .guide-section-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .guide-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .guide-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .guide-card summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #fde68a;
+    }
+    .guide-card summary::-webkit-details-marker { display: none; }
+    .guide-card summary::after {
+      content: '▼';
+      font-size: 11px;
+      color: var(--muted);
+      transition: transform 0.15s;
+    }
+    .guide-card[open] summary::after {
+      transform: rotate(180deg);
+    }
+    .guide-body {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .step-block {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .step-label {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #f8fafc;
+      margin-bottom: 6px;
+    }
+    .step-note {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+    .cmd-row {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+    }
+    .cmd-code {
+      flex: 1;
+      min-width: 0;
+      overflow-x: auto;
+      white-space: pre;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      background: #06090f;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 8px;
+      padding: 9px 11px;
+      color: #7dd3fc;
+      user-select: all;
+    }
+    .copy-btn {
+      flex-shrink: 0;
+      padding: 0 13px;
+      border-radius: 8px;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      background: rgba(217, 119, 6, 0.28);
+      color: #fef3c7;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .copy-btn:hover {
+      background: rgba(217, 119, 6, 0.48);
+    }
+    .copy-btn.copied {
+      border-color: #22c55e;
+      background: rgba(22, 163, 74, 0.45);
+      color: #dcfce7;
+    }
+    .guide-list {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12.5px;
+      color: #cbd5e1;
+    }
   </style>
 </head>
 <body>
@@ -271,6 +394,7 @@
         <p class="sub">ブラウザですぐ遊べる自作ゲーム一覧（新しく公開したゲームも自動で反映されます）</p>
       </div>
       <div class="header-links">
+        <a class="pill-link" href="#steamdeck-guide">📋 Steam Deck コピペ集</a>
         <a class="pill-link" href="https://github.com/kaninu1987?tab=repositories" target="_blank" rel="noopener">GitHub リポジトリ一覧 ↗</a>
       </div>
     </header>
@@ -281,6 +405,119 @@
     </div>
 
     <main id="game-grid" class="grid"></main>
+
+    <!-- Steam Deck Copy-Paste Setup Guides -->
+    <section id="steamdeck-guide" class="guide-section">
+      <h2 class="guide-section-title">📋 Steam Deck 設定・コピペ集</h2>
+      <p class="guide-section-sub">デスクトップモードで Konsole を開き、「コピー」ボタン → Konsole で <b>Ctrl+Shift+V</b> で貼り付けられます。</p>
+
+      <div class="guide-cards">
+        <!-- 1. Chrome Gamepad Setup -->
+        <details class="guide-card" open>
+          <summary>🎮 Chrome でゲームパッドを認識させる設定（Steam Deck）</summary>
+          <div class="guide-body">
+            <div class="step-block">
+              <div class="step-label">1. Flatpak版 Chrome にコントローラー認識権限を渡す（初回1回のみ）</div>
+              <div class="cmd-row">
+                <code class="cmd-code">flatpak override --user --filesystem=/run/udev:ro com.google.Chrome</code>
+                <button class="copy-btn" type="button" data-copy="flatpak override --user --filesystem=/run/udev:ro com.google.Chrome">📋 コピー</button>
+              </div>
+              <div class="step-note">実行後、Chrome を一度完全に閉じて再起動してください。<code>--kiosk</code> を使う場合もこの設定は必要です。</div>
+            </div>
+
+            <div class="step-block">
+              <div class="step-label">2. デスクトップモードで遊ぶときの切替</div>
+              <div class="step-note">ゲームを開いた状態で、Steam Deck 右上の <b>メニューボタン（≡ / スタート）を2〜3秒長押し</b> → 「ゲームパッド」モードに切り替えます（戻すときも同じ長押し）。</div>
+            </div>
+
+            <div class="step-block">
+              <div class="step-label">3. 非Steamゲーム（ゲーミングモード）起動オプション例</div>
+              <div class="cmd-row" style="margin-bottom:8px;">
+                <code class="cmd-code">--kiosk https://kaninu1987.github.io/</code>
+                <button class="copy-btn" type="button" data-copy="--kiosk https://kaninu1987.github.io/">📋 コピー</button>
+              </div>
+              <div class="cmd-row">
+                <code class="cmd-code">--start-fullscreen https://kaninu1987.github.io/</code>
+                <button class="copy-btn" type="button" data-copy="--start-fullscreen https://kaninu1987.github.io/">📋 コピー</button>
+              </div>
+              <div class="step-note">
+                Steam に Chrome を「非Steamゲーム」として追加 → プロパティ →「起動オプション」の<b>末尾に半角スペースを空けて</b>追記します。<br>
+                ・<code>--kiosk</code>：アドレスバーやタブを隠してゲーム専用画面のように全画面起動<br>
+                ・<code>--start-fullscreen</code>：全画面で起動しつつ通常のタブ操作も可能
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- 2. Steam Deck PCVR (WiVRn + Quest 1) -->
+        <details class="guide-card" open>
+          <summary>🥽 Steam Deck で PCVR（WiVRn × Quest 1）を使う設定（avahi）</summary>
+          <div class="guide-body">
+            <p>SteamOSの「WiVRnのお知らせを禁止する」設定を「許可」に書き換える作業です。これをしないと、Quest 1側のWiVRnの一覧にDeckが出てきません。Konsole に1行ずつ実行してください。</p>
+
+            <div class="step-block">
+              <div class="step-label">1. 書き込み禁止を一時的に外す</div>
+              <div class="cmd-row">
+                <code class="cmd-code">sudo steamos-readonly disable</code>
+                <button class="copy-btn" type="button" data-copy="sudo steamos-readonly disable">📋 コピー</button>
+              </div>
+            </div>
+
+            <div class="step-block">
+              <div class="step-label">2. 元の設定ファイルの控えを作る</div>
+              <div class="cmd-row">
+                <code class="cmd-code">sudo cp /etc/avahi/avahi-daemon.conf /etc/avahi/avahi-daemon.conf.bak</code>
+                <button class="copy-btn" type="button" data-copy="sudo cp /etc/avahi/avahi-daemon.conf /etc/avahi/avahi-daemon.conf.bak">📋 コピー</button>
+              </div>
+            </div>
+
+            <div class="step-block">
+              <div class="step-label">3. 設定を書き換える</div>
+              <div class="cmd-row">
+                <code class="cmd-code">sudo sed -i 's/^#\?disable-user-service-publishing=.*/disable-user-service-publishing=no/' /etc/avahi/avahi-daemon.conf</code>
+                <button class="copy-btn" type="button" data-copy="sudo sed -i 's/^#\?disable-user-service-publishing=.*/disable-user-service-publishing=no/' /etc/avahi/avahi-daemon.conf">📋 コピー</button>
+              </div>
+              <div class="step-note">「disable-user-service-publishing」は「後入れアプリのお知らせを禁止する」という意味です。それを <code>no</code> にするので、「禁止しない＝許可」になります。</div>
+            </div>
+
+            <div class="step-block">
+              <div class="step-label">4. 書き換わったか確かめる</div>
+              <div class="cmd-row">
+                <code class="cmd-code">grep disable-user-service /etc/avahi/avahi-daemon.conf</code>
+                <button class="copy-btn" type="button" data-copy="grep disable-user-service /etc/avahi/avahi-daemon.conf">📋 コピー</button>
+              </div>
+              <div class="step-note"><code>disable-user-service-publishing=no</code> と出れば成功です。先頭に <code>#</code> が付いていたり、何も出なかったりしたらそこで確認してください。</div>
+            </div>
+
+            <div class="step-block">
+              <div class="step-label">5. avahiを再起動して、新しい設定を読み込ませる</div>
+              <div class="cmd-row">
+                <code class="cmd-code">sudo systemctl restart avahi-daemon</code>
+                <button class="copy-btn" type="button" data-copy="sudo systemctl restart avahi-daemon">📋 コピー</button>
+              </div>
+              <div class="step-note">再起動するのは avahi だけで、Deck 本体はそのままです。何も表示されなければ成功です。</div>
+            </div>
+
+            <div class="step-block">
+              <div class="step-label">6. 書き込み禁止を元に戻す</div>
+              <div class="cmd-row">
+                <code class="cmd-code">sudo steamos-readonly enable</code>
+                <button class="copy-btn" type="button" data-copy="sudo steamos-readonly enable">📋 コピー</button>
+              </div>
+            </div>
+
+            <div class="step-block">
+              <div class="step-label">終わったら・つながらないとき</div>
+              <ul class="guide-list">
+                <li>WiVRn をいったん閉じて開き直し、Deck と Quest 1 を同じ Wi-Fi につなぎます。Quest 側の WiVRn に Deck の名前が出れば完了です。</li>
+                <li><b>Deckが出てこないとき</b>：Wi-Fi ルーターの「プライバシーセパレーター」（機器同士の通信を止める機能）がオンだと見つかりません。ゲスト用 Wi-Fi も避けてください。</li>
+                <li><b>前は出たのに消えたとき</b>：SteamOS の更新で設定が戻った可能性があります。手順 4 で確かめ、戻っていたら 1 からやり直してください。</li>
+              </ul>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
 
     <footer>
       Hosted on GitHub Pages &middot; kaninu1987
@@ -441,6 +678,44 @@
       .catch(() => {
         // Offline or rate-limited: curated list is already rendered
       });
+
+    // One-click copy buttons for Steam Deck Konsole commands
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+      }
+      return fallbackCopy(text);
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+      } finally {
+        document.body.removeChild(ta);
+      }
+      return Promise.resolve();
+    }
+
+    for (const btn of document.querySelectorAll('.copy-btn')) {
+      btn.addEventListener('click', () => {
+        const text = btn.dataset.copy || '';
+        copyText(text).then(() => {
+          const orig = btn.textContent;
+          btn.textContent = '✓ コピー済';
+          btn.classList.add('copied');
+          setTimeout(() => {
+            btn.textContent = orig;
+            btn.classList.remove('copied');
+          }, 1600);
+        });
+      });
+    }
   </script>
 </body>
 </html>
