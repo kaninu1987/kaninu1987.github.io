@@ -228,6 +228,20 @@
     }
     .btn-play:hover { filter: brightness(1.1); }
 
+    .card-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 16px;
+      margin-top: 12px;
+    }
+
+    .card-links a {
+      color: inherit;
+      font-size: 0.9rem;
+      padding: 8px 0;
+      text-underline-offset: 3px;
+    }
+
     .btn-repo {
       display: inline-flex;
       align-items: center;
@@ -547,7 +561,11 @@
         desc: '学園で仲間と過ごし、月に一度の襲来に人型兵器で立ち向かう一年間。見下ろし＋一人称のロボットアクション（開発中）。',
         tags: ['3D', 'ロボット', '学園生活シム', 'パッド対応', 'スマホ対応'],
         banner: 'linear-gradient(135deg, #b45309 0%, #1e293b 100%)',
-        pushed_at: '2027-01-02T00:30:00Z',
+        pushed_at: '2027-01-02T10:40:00Z',
+        links: [
+          ['📖 攻略本（ネタバレ注意）', 'guide.html'],
+          ['📚 物語の確認帳（ネタバレ注意）', 'story.html'],
+        ],
       },
       'k-tora-travel-play': {
         title: 'K-tora travel',
@@ -653,6 +671,7 @@
                 <a class="btn-play" href="${escapeHtml(g.playUrl)}">▶ プレイ</a>
                 <a class="btn-repo" href="${escapeHtml(g.repoUrl)}" target="_blank" rel="noopener">GitHub</a>
               </div>
+              ${(g.links || []).length ? `<div class="card-links">${g.links.map(([t, u]) => `<a href="${escapeHtml(g.playUrl + u)}">${escapeHtml(t)}</a>`).join('')}</div>` : ''}
             </div>
           </article>
         `;
